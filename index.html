@@ -4,8 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>راهنمای جامع تست‌های آزمایشگاهی | تفسیر و آمادگی</title>
-  <meta name="description" content="آشنایی کامل با تست‌های آزمایشگاهی شامل شمارش کامل خون CBC، قند خون ناشتا، چربی خون، عملکرد کبد و کلیه، تیروئید و ویتامین D به همراه نکات آمادگی قبل از آزمایش.">
-  <!-- اگر تگ تأیید گوگل سرچ کنسول را دارید، اینجا قرار دهید: -->
+  <meta name="description" content="آشنایی کامل با تست‌های آزمایشگاهی شامل قند خون ناشتا، قند دو ساعته، چربی خون و تری‌گلیسیرید به همراه نکات آمادگی قبل از آزمایش.">
   <!-- <meta name="google-site-verification" content="YOUR_CODE_HERE" /> -->
 
   <style>
@@ -91,7 +90,7 @@
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 1.25rem;
     }
 
@@ -140,6 +139,7 @@
       margin-bottom: 0.75rem;
       padding-right: 1.2rem;
       position: relative;
+      list-style: none;
     }
 
     .tips-list li::before {
@@ -179,6 +179,15 @@
       margin-top: 2rem;
     }
 
+    /* پنل مخفی تب بیوشیمی */
+    #biochemPanel {
+      display: none;
+    }
+
+    #biochemPanel.active {
+      display: block;
+    }
+
     @media (max-width: 600px) {
       header h1 {
         font-size: 1.45rem;
@@ -194,121 +203,72 @@
   <header>
     <h1>راهنمای جامع تست‌های آزمایشگاهی</h1>
     <p>آشنایی با مهم‌ترین آزمایش‌های خون و بیوشیمی، کاربردهای تشخیصی و نکات ضروری قبل از انجام آزمایش</p>
-  </header><!-- نوار ۷ تبه دسته‌بندی آزمایش‌ها -->
-<div class="lab-tabs-wrapper" dir="rtl">
-  <style>
-    .lab-tabs-wrapper {
-      width: 100%;
-      background: #ffffff;
-      border-bottom: 1px solid #e2e8f0;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
-      padding: 12px 16px;
-      margin-bottom: 24px;
-      position: relative;
-      z-index: 10;
-      font-family: Tahoma, Arial, sans-serif;
-    }
-    .lab-tabs-container {
-      max-width: 1100px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      overflow-x: auto;
-      white-space: nowrap;
-      scrollbar-width: none; /* Firefox */
-      -ms-overflow-style: none;
-    }
-    .lab-tabs-container::-webkit-scrollbar {
-      display: none; /* Chrome/Safari */
-    }
-    .lab-tab-btn {
-      flex: 0 0 auto;
-      padding: 9px 16px;
-      border-radius: 999px;
-      border: 1px solid #cbd5e1;
-      background: #f8fafc;
-      color: #1e293b;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-    .lab-tab-btn:hover {
-      background: #e0f2fe;
-      border-color: #0ea5e9;
-      color: #0369a1;
-    }
-    .lab-tab-btn.active {
-      background: linear-gradient(135deg, #0f766e, #0284c7);
-      color: #ffffff;
-      border-color: transparent;
-      box-shadow: 0 4px 10px rgba(2, 132, 199, 0.28);
-    }
-  </style>
+  </header>
 
-  <div class="lab-tabs-container" role="tablist" aria-label="دسته‌بندی آزمایش‌ها">
-    <button type="button" class="lab-tab-btn" data-tab="بیوشیمی">بیوشیمی</button>
-    <button type="button" class="lab-tab-btn" data-tab="هماتولوژی">هماتولوژی</button>
-    <button type="button" class="lab-tab-btn" data-tab="سرولوژی">سرولوژی</button>
-    <button type="button" class="lab-tab-btn" data-tab="میکروبیولوژی">میکروبیولوژی</button>
-    <button type="button" class="lab-tab-btn" data-tab="اورولوژی">اورولوژی</button>
-    <button type="button" class="lab-tab-btn" data-tab="هورمون">هورمون</button>
-    <button type="button" class="lab-tab-btn" data-tab="بانک خون">بانک خون</button>
-  </div>
-</div>
-
-<script>
-(function () {
-  const tabButtons = document.querySelectorAll('.lab-tab-btn');
-  const cards = document.querySelectorAll('article.card');
-
-  // کلیدواژه‌های مرتبط با هر دسته برای فیلتر دقیق‌تر
-  const categoryKeywords = {
-    'بیوشیمی': ['بیوشیمی', 'لیپید', 'چربی', 'کلسترول', 'تری', 'قند', 'گلوکز', 'کبد', 'alt', 'ast', 'کلیه', 'کراتینین', 'اوره', 'bun', 'آنزیم'],
-    'هماتولوژی': ['هماتولوژی', 'خون', 'cbc', 'گلبول', 'هموگلوبین', 'پلاکت', 'esr', 'انعقاد', 'pt', 'inr', 'wbc', 'rbc', 'hgb'],
-    'سرولوژی': ['سرولوژی', 'آنتی‌بادی', 'ایدز', 'هپاتیت', 'hiv', 'hbs', 'سیفلیس', 'widal', 'تب مالت', 'بروسلا'],
-    'میکروبیولوژی': ['میکروبیولوژی', 'کشت', 'آنتی‌بیوگرام', 'اسمیر', 'باکتری', 'قارچ', 'خلط', 'زخم', 'عفونت'],
-    'اورولوژی': ['اورولوژی', 'ادرار', 'آنالیز ادرار', 'ua', 'uct', 'پروتئین ادرار', 'میکروسکوپی ادرار'],
-    'هورمون': ['هورمون', 'تیروئید', 'tsh', 't3', 't4', 'کورتیزول', 'تستوسترون', 'استروژن', 'پرولاکتین', 'انسولین', 'hcg', 'بتا'],
-    'بانک خون': ['بانک خون', 'گروه خونی', 'rh', 'کراس مچ', 'crossmatch', 'کومبس', 'coombs', 'bg']
-  };
-
-  tabButtons.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const tabName = btn.getAttribute('data-tab');
-      const isAlreadyActive = btn.classList.contains('active');
-
-      // اگر روی تب فعال دوباره کلیک شد، همه کارت‌ها نمایش داده شوند
-      if (isAlreadyActive) {
-        btn.classList.remove('active');
-        cards.forEach(c => (c.style.display = ''));
-        return;
+  <!-- نوار ۷ تبه دسته‌بندی آزمایش‌ها (پایین هدر آبی) -->
+  <div class="lab-tabs-wrapper" dir="rtl">
+    <style>
+      .lab-tabs-wrapper {
+        width: 100%;
+        background: #ffffff;
+        border-bottom: 2px solid #0f766e;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        padding: 12px 16px;
+        margin-bottom: 24px;
+        position: relative;
+        z-index: 10;
+        font-family: Tahoma, Arial, sans-serif;
       }
+      .lab-tabs-container {
+        max-width: 1100px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        overflow-x: auto;
+        white-space: nowrap;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
+      .lab-tabs-container::-webkit-scrollbar {
+        display: none;
+      }
+      .lab-tab-btn {
+        flex: 0 0 auto;
+        padding: 9px 16px;
+        border-radius: 999px;
+        border: 1px solid #cbd5e1;
+        background: #f8fafc;
+        color: #1e293b;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+      .lab-tab-btn:hover {
+        background: #e0f2fe;
+        border-color: #0ea5e9;
+        color: #0369a1;
+      }
+      .lab-tab-btn.active {
+        background: linear-gradient(135deg, #0f766e, #0284c7);
+        color: #ffffff;
+        border-color: transparent;
+        box-shadow: 0 4px 10px rgba(2, 132, 199, 0.28);
+      }
+    </style>
 
-      tabButtons.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-
-      const keywords = categoryKeywords[tabName] || [tabName];
-
-      cards.forEach(card => {
-        const badge = (card.querySelector('.badge')?.innerText || '').toLowerCase();
-        const dataKw = (card.getAttribute('data-keywords') || '').toLowerCase();
-        const title = (card.querySelector('h3')?.innerText || '').toLowerCase();
-        const bodyText = (card.innerText || '').toLowerCase();
-
-        const matched = keywords.some(kw => {
-          const k = kw.toLowerCase();
-          return badge.includes(k) || dataKw.includes(k) || title.includes(k) || bodyText.includes(k);
-        });
-
-        card.style.display = matched ? '' : 'none';
-      });
-    });
-  });
-})();
-</script>
+    <div class="lab-tabs-container" role="tablist" aria-label="دسته‌بندی آزمایش‌ها">
+      <button type="button" class="lab-tab-btn" data-tab="بیوشیمی">بیوشیمی</button>
+      <button type="button" class="lab-tab-btn" data-tab="هماتولوژی">هماتولوژی</button>
+      <button type="button" class="lab-tab-btn" data-tab="سرولوژی">سرولوژی</button>
+      <button type="button" class="lab-tab-btn" data-tab="میکروبیولوژی">میکروبیولوژی</button>
+      <button type="button" class="lab-tab-btn" data-tab="اورولوژی">اورولوژی</button>
+      <button type="button" class="lab-tab-btn" data-tab="هورمون">هورمون</button>
+      <button type="button" class="lab-tab-btn" data-tab="بانک خون">بانک خون</button>
+    </div>
+  </div>
 
   <main class="container">
 
@@ -322,135 +282,173 @@
     <section>
       <h2>تست‌های رایج آزمایشگاهی</h2>
 
-      <div class="search-box">
-        <input type="text" id="searchInput" placeholder="جستجو در تست‌ها (مثلاً قند خون، کبد، تیروئید...)">
+      <div class="search-box" id="searchBox" style="display:none;">
+        <input type="text" id="searchInput" placeholder="جستجو در مطالب بیوشیمی (مثلاً قند، چربی، تری‌گلیسیرید...)">
       </div>
 
-      <div class="grid" id="testGrid">
-        <article class="card" data-keywords="cbc خون شمارش گلبول anemia">
-          <span class="badge">هماتولوژی</span>
-          <h3>آزمایش CBC (شمارش کامل خون)</h3>
-          <p>مهم‌ترین آزمایش اولیه برای بررسی گلبول‌های قرمز، سفید و پلاکت‌ها. برای تشخیص کم‌خونی، عفونت‌ها و اختلالات انعقادی کاربرد دارد.</p>
-        </article>
+      <!-- پنل اختصاصی تب بیوشیمی: فقط با کلیک روی تب بیوشیمی باز می‌شود -->
+      <div id="biochemPanel" class="grid">
 
-    <article class="card" data-keywords="fbs قند خون ناشتا قند دو ساعته ogtt دیابت گلوکز بیوشیمی پیش دیابت">
-  <span class="badge">بیوشیمی</span>
-  <h3>قند خون ناشتا (FBS) و قند دو ساعته</h3>
-  <p>اندازه‌گیری گلوکز خون ناشتا و دو ساعته برای غربالگری پیش‌دیابت، دیابت نوع ۲ و دیابت بارداری.</p>
-
-  <details style="margin-top: 12px; border-top: 1px solid var(--border); padding-top: 10px;">
-    <summary style="cursor: pointer; color: var(--primary); font-weight: bold;">
-      📖 مطالعه کامل (قند ناشتا و قند دو ساعته) ▾
-    </summary>
-
-    <div style="margin-top: 12px; font-size: 0.93rem; color: var(--text); text-align: right;">
-      <p style="margin-bottom: 10px;">
-        آزمایش‌های قند خون از مهم‌ترین تست‌های بخش بیوشیمی هستند که برای غربالگری، تشخیص و پایش دیابت، پیش‌دیابت و اختلالات متابولیک استفاده می‌شوند. دو تست اصلی، <strong>قند خون ناشتا (FBS)</strong> و <strong>قند خون دو ساعته (2hpp / OGTT)</strong> هستند.
-      </p>
-
-      <h4 style="color: var(--primary-dark); margin: 10px 0 6px;">۱. قند خون ناشتا (FBS) چیست؟</h4>
-      <p style="margin-bottom: 10px;">
-        میزان گلوکز خون پس از حداقل <strong>۸ تا ۱۲ ساعت ناشتایی</strong> سنجیده می‌شود و وضعیت قند پایه و عملکرد انسولین را نشان می‌دهد.
-      </p>
-
-      <h4 style="color: var(--primary-dark); margin: 10px 0 6px;">۲. قند خون دو ساعته چیست؟</h4>
-      <p style="margin-bottom: 10px;">
-        • <strong>بعد از غذا (2hpp):</strong> دو ساعت پس از شروع وعده غذایی اصلی.<br>
-        • <strong>تست تحمل گلوکز (OGTT):</strong> ابتدا قند ناشتا، سپس خوردن محلول ۷۵ گرم گلوکز و نمونه‌گیری مجدد پس از ۲ ساعت (دقیق‌ترین تست برای پیش‌دیابت و بارداری).
-      </p>
-
-      <h4 style="color: var(--primary-dark); margin: 10px 0 6px;">۳. جدول تفسیر نتایج (بزرگسالان)</h4>
-      <div style="overflow-x: auto; margin-bottom: 10px;">
-        <table style="width:100%; border-collapse: collapse; text-align: right; font-size: 0.85rem;">
-          <thead>
-            <tr style="border-bottom: 2px solid var(--border); color: var(--primary-dark);">
-              <th style="padding: 6px;">وضعیت</th>
-              <th style="padding: 6px;">قند ناشتا</th>
-              <th style="padding: 6px;">قند ۲ ساعته</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr style="border-bottom: 1px solid var(--border);">
-              <td style="padding: 6px;">طبیعی</td>
-              <td style="padding: 6px;">کمتر از ۱۰۰</td>
-              <td style="padding: 6px;">کمتر از ۱۴۰</td>
-            </tr>
-            <tr style="border-bottom: 1px solid var(--border);">
-              <td style="padding: 6px;">پیش‌دیابت</td>
-              <td style="padding: 6px;">۱۰۰ تا ۱۲۵</td>
-              <td style="padding: 6px;">۱۴۰ تا ۱۹۹</td>
-            </tr>
-            <tr>
-              <td style="padding: 6px;">دیابت</td>
-              <td style="padding: 6px;">۱۲۶ یا بیشتر</td>
-              <td style="padding: 6px;">۲۰۰ یا بیشتر</td>
-            </tr>
-          </tbody>
-        </table>
-        <small style="color: var(--muted);">مقادیر بر حسب mg/dL است.</small>
-      </div>
-
-      <h4 style="color: var(--primary-dark); margin: 10px 0 6px;">۴. نکات آمادگی قبل از آزمایش</h4>
-      <ul style="padding-right: 18px; color: var(--muted);">
-        <li>۸ تا ۱۲ ساعت ناشتا باشید (آب ساده مجاز، چای و قهوه ممنوع).</li>
-        <li>شب قبل غذای چرب و سنگین نخورید.</li>
-        <li>استرس و فعالیت بدنی شدید نداشته باشید.</li>
-        <li>داروهای مؤثر بر قند خون را به پزشک اطلاع دهید.</li>
-      </ul>
-    </div>
-  </details>
-</article>
-          
-      
-        
-  
-
-        <article class="card" data-keywords="lipid cholesterol تری گلیسیرید چربی ldl hdl">
+        <!-- کارت ۱: قند خون ناشتا و دو ساعته -->
+        <article class="card" data-keywords="fbs قند خون ناشتا قند دو ساعته ogtt دیابت گلوکز بیوشیمی پیش دیابت">
           <span class="badge">بیوشیمی</span>
-          <h3>پروفایل چربی خون (Lipid Profile)</h3>
-          <p>شامل اندازه‌گیری کلسترول کل، LDL، HDL و تری‌گلیسیرید. این تست به ارزیابی خطر بیماری‌های قلبی و عروقی کمک می‌کند.</p><p style="margin-top:10px;">
-  <a href="triglyceride.html" style="display:inline-block; padding:8px 14px; background:#0b5394; color:#fff; text-decoration:none; border-radius:8px; font-size:13px;">
-    مشاهده جزئیات چربی و تری‌گلیسیرید ←
-  </a>
-</p>
+          <h3>قند خون ناشتا (FBS) و قند دو ساعته</h3>
+          <p>اندازه‌گیری گلوکز خون ناشتا و دو ساعته برای غربالگری پیش‌دیابت، دیابت نوع ۲ و دیابت بارداری.</p>
+
+          <details style="margin-top: 12px; border-top: 1px solid var(--border); padding-top: 10px;">
+            <summary style="cursor: pointer; color: var(--primary); font-weight: bold;">
+              📖 مطالعه کامل (قند ناشتا و قند دو ساعته) ▾
+            </summary>
+
+            <div style="margin-top: 12px; font-size: 0.93rem; color: var(--text); text-align: right;">
+              <p style="margin-bottom: 10px;">
+                آزمایش‌های قند خون از مهم‌ترین تست‌های بخش بیوشیمی هستند که برای غربالگری، تشخیص و پایش دیابت، پیش‌دیابت و اختلالات متابولیک استفاده می‌شوند. دو تست اصلی، <strong>قند خون ناشتا (FBS)</strong> و <strong>قند خون دو ساعته (2hpp / OGTT)</strong> هستند.
+              </p>
+
+              <h4 style="color: var(--primary-dark); margin: 10px 0 6px;">۱. قند خون ناشتا (FBS) چیست؟</h4>
+              <p style="margin-bottom: 10px;">
+                میزان گلوکز خون پس از حداقل <strong>۸ تا ۱۲ ساعت ناشتایی</strong> سنجیده می‌شود و وضعیت قند پایه و عملکرد انسولین را نشان می‌دهد.
+              </p>
+
+              <h4 style="color: var(--primary-dark); margin: 10px 0 6px;">۲. قند خون دو ساعته چیست؟</h4>
+              <p style="margin-bottom: 10px;">
+                • <strong>بعد از غذا (2hpp):</strong> دو ساعت پس از شروع وعده غذایی اصلی.<br>
+                • <strong>تست تحمل گلوکز (OGTT):</strong> ابتدا قند ناشتا، سپس خوردن محلول ۷۵ گرم گلوکز و نمونه‌گیری مجدد پس از ۲ ساعت (دقیق‌ترین تست برای پیش‌دیابت و بارداری).
+              </p>
+
+              <h4 style="color: var(--primary-dark); margin: 10px 0 6px;">۳. جدول تفسیر نتایج (بزرگسالان)</h4>
+              <div style="overflow-x: auto; margin-bottom: 10px;">
+                <table style="width:100%; border-collapse: collapse; text-align: right; font-size: 0.85rem;">
+                  <thead>
+                    <tr style="border-bottom: 2px solid var(--border); color: var(--primary-dark);">
+                      <th style="padding: 6px;">وضعیت</th>
+                      <th style="padding: 6px;">قند ناشتا</th>
+                      <th style="padding: 6px;">قند ۲ ساعته</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr style="border-bottom: 1px solid var(--border);">
+                      <td style="padding: 6px;">طبیعی</td>
+                      <td style="padding: 6px;">کمتر از ۱۰۰</td>
+                      <td style="padding: 6px;">کمتر از ۱۴۰</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid var(--border);">
+                      <td style="padding: 6px;">پیش‌دیابت</td>
+                      <td style="padding: 6px;">۱۰۰ تا ۱۲۵</td>
+                      <td style="padding: 6px;">۱۴۰ تا ۱۹۹</td>
+                    </tr>
+                    <tr>
+                      <td style="padding: 6px;">دیابت</td>
+                      <td style="padding: 6px;">۱۲۶ یا بیشتر</td>
+                      <td style="padding: 6px;">۲۰۰ یا بیشتر</td>
+                    </tr>
+                  </tbody>
+                </table>
+                <small style="color: var(--muted);">مقادیر بر حسب mg/dL است.</small>
+              </div>
+
+              <h4 style="color: var(--primary-dark); margin: 10px 0 6px;">۴. نکات آمادگی قبل از آزمایش</h4>
+              <ul style="padding-right: 18px; color: var(--muted);">
+                <li>۸ تا ۱۲ ساعت ناشتا باشید (آب ساده مجاز، چای و قهوه ممنوع).</li>
+                <li>شب قبل غذای چرب و سنگین نخورید.</li>
+                <li>استرس و فعالیت بدنی شدید نداشته باشید.</li>
+                <li>داروهای مؤثر بر قند خون را به پزشک اطلاع دهید.</li>
+              </ul>
+            </div>
+          </details>
         </article>
 
-        <article class="card" data-keywords="کبد alt ast sgpt sgot liver">
-          <span class="badge">آنزیم‌های کبدی</span>
-          <h3>تست‌های عملکرد کبد (ALT / AST)</h3>
-          <p>بررسی سلامت سلول‌های کبدی و تشخیص التهاب یا آسیب کبدی ناشی از دارو، کبد چرب یا عفونت‌ها.</p>
-        </aticle>
+        <!-- کارت ۲: چربی خون و تری‌گلیسیرید -->
+        <article class="card" data-keywords="lipid cholesterol تری گلیسیرید چربی ldl hdl triglycerides بیوشیمی">
+          <span class="badge">بیوشیمی</span>
+          <h3>چربی خون و تری‌گلیسیرید (Lipid Profile / TG)</h3>
+          <p>شامل اندازه‌گیری کلسترول کل، LDL، HDL و تری‌گلیسیرید. این تست به ارزیابی خطر بیماری‌های قلبی و عروقی کمک می‌کند.</p>
 
-        <article class="card" data-keywords="کلیه کراتینین bun اوره kidney renal">
-          <span class="badge">عملکرد کلیه</span>
-          <h3>کراتینین و BUN (اوره خون)</h3>
-          <p>سنجش توانایی کلیه‌ها در دفع مواد زائد از خون. افزایش این مقادیر می‌تواند نشانه اختلال در عملکرد کلیه باشد.</p>
+          <details style="margin-top: 12px; border-top: 1px solid var(--border); padding-top: 10px;">
+            <summary style="cursor: pointer; color: var(--primary); font-weight: bold;">
+              📖 مطالعه کامل چربی خون و تری‌گلیسیرید ▾
+            </summary>
+
+            <div style="margin-top: 12px; font-size: 0.93rem; color: var(--text); text-align: right;">
+              <h4 style="color: var(--primary-dark); margin: 10px 0 6px;">تری‌گلیسیرید (Triglycerides) چیست؟</h4>
+              <p style="margin-bottom: 10px;">
+                <strong>تری‌گلیسیرید</strong> شایع‌ترین نوع چربی در بدن است که نقش اصلی را در <strong>ذخیره انرژی</strong> دارد. کالری‌های اضافی (به‌ویژه قندها، کربوهیدرات‌های ساده و چربی‌ها) در کبد به تری‌گلیسیرید تبدیل شده و در بافت چربی ذخیره می‌شوند. بالا بودن آن خطر بیماری‌های قلبی‌عروقی، سکته مغزی و کبد چرب را افزایش می‌دهد.
+              </p>
+
+              <h4 style="color: var(--primary-dark); margin: 10px 0 6px;">تفاوت تری‌گلیسیرید با کلسترول</h4>
+              <ul style="padding-right: 18px; color: var(--muted); margin-bottom: 10px;">
+                <li><strong>تری‌گلیسیرید:</strong> منبع ذخیره انرژی؛ به‌شدت تحت تأثیر مصرف قند، شیرینی، نان سفید، برنج زیاد و الکل است.</li>
+                <li><strong>کلسترول:</strong> ماده ساختمانی غشای سلول‌ها و هورمون‌ها؛ بیشتر تحت تأثیر چربی‌های اشباع و ترانس است.</li>
+              </ul>
+
+              <h4 style="color: var(--primary-dark); margin: 10px 0 6px;">محدوده طبیعی تری‌گلیسیرید</h4>
+              <div style="overflow-x: auto; margin-bottom: 10px;">
+                <table style="width:100%; border-collapse: collapse; text-align: right; font-size: 0.85rem;">
+                  <thead>
+                    <tr style="border-bottom: 2px solid var(--border); color: var(--primary-dark);">
+                      <th style="padding: 6px;">وضعیت</th>
+                      <th style="padding: 6px;">مقدار (mg/dL)</th>
+                      <th style="padding: 6px;">توضیح</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr style="border-bottom: 1px solid var(--border);">
+                      <td style="padding: 6px;">طبیعی</td>
+                      <td style="padding: 6px;">کمتر از ۱۵۰</td>
+                      <td style="padding: 6px;">محدوده سالم</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid var(--border);">
+                      <td style="padding: 6px;">مرزی</td>
+                      <td style="padding: 6px;">۱۵۰ تا ۱۹۹</td>
+                      <td style="padding: 6px;">نیاز به اصلاح رژیم و تحرک</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid var(--border);">
+                      <td style="padding: 6px;">بالا</td>
+                      <td style="padding: 6px;">۲۰۰ تا ۴۹۹</td>
+                      <td style="padding: 6px;">افزایش خطر قلبی و مقاومت به انسولین</td>
+                    </tr>
+                    <tr>
+                      <td style="padding: 6px;">بسیار بالا</td>
+                      <td style="padding: 6px;">۵۰۰ و بیشتر</td>
+                      <td style="padding: 6px;">خطر جدی پانکراتیت حاد</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <h4 style="color: var(--primary-dark); margin: 10px 0 6px;">علل افزایش تری‌گلیسیرید و چربی خون</h4>
+              <ul style="padding-right: 18px; color: var(--muted); margin-bottom: 10px;">
+                <li>مصرف زیاد قندهای ساده، نوشابه، شیرینی، کربوهیدرات تصفیه‌شده و چربی‌های اشباع.</li>
+                <li>کم‌تحرکی، اضافه‌وزن و چاقی شکمی، مصرف الکل و سیگار.</li>
+                <li>دیابت نوع ۲، کم‌کاری تیروئید، کبد چرب غیرالکلی و نارسایی کلیه.</li>
+                <li>عوامل ژنتیکی و برخی داروها (استروژن، کورتیکواستروئیدها و...).</li>
+              </ul>
+
+              <h4 style="color: var(--primary-dark); margin: 10px 0 6px;">راهکارهای کاهش و کنترل</h4>
+              <ul style="padding-right: 18px; color: var(--muted); margin-bottom: 10px;">
+                <li>کاهش قند و کربوهیدرات ساده (حذف نوشابه و شیرینی).</li>
+                <li>افزایش فیبر محلول (جو دوسر، حبوبات، سبزیجات) و مصرف ماهی چرب (امگا ۳).</li>
+                <li>حداقل ۱۵۰ دقیقه ورزش هوازی متوسط در هفته.</li>
+                <li>کاهش ۵ تا ۱۰ درصد وزن بدن و ترک الکل و سیگار.</li>
+                <li>در صورت تجویز پزشک، مصرف داروهایی مانند استاتین‌ها یا فیبرات‌ها.</li>
+              </ul>
+
+              <p style="margin-top: 12px;">
+                <a href="triglycerides.html" style="display:inline-block; padding:8px 14px; background:#0b5394; color:#fff; text-decoration:none; border-radius:8px; font-size:13px;">
+                  مشاهده صفحه جداگانه چربی و تری‌گلیسیرید ←
+                </a>
+              </p>
+            </div>
+          </details>
         </article>
 
-        <article class="card" data-keywords="تیروئید tsh t3 t4 thyroid">
-          <span class="badge">غدد درون‌ریز</span>
-          <h3>تست‌های تیروئید (TSH, T3, T4)</h3>
-          <p>ارزیابی عملکرد غده تیروئید برای تشخیص کم‌کاری (هیپوتیروئیدی) یا پرکاری تیروئید (هیپرتیروئیدی).</p>
-        </article>
-
-        <article class="card" data-keywords="ویتامین دی vitamin d استخوان">
-          <span class="badge">ویتامین‌ها</span>
-          <h3>ویتامین D (25-OH)</h3>
-          <p>بررسی سطح ویتامین دی خون که نقش کلیدی در جذب کلسیم، سلامت استخوان‌ها و عملکرد سیستم ایمنی دارد.</p>
-        </article>
-
-        <article class="card" data-keywords="crp esr التهاب عفونت">
-          <span class="badge">التهابی</span>
-          <h3>CRP و ESR</h3>
-          <p>شاخص‌های التهابی عمومی بدن که برای پایش عفونت‌ها، بیماری‌های خودایمنی و پاسخ به درمان استفاده می‌شوند.</p>
-        </article>
       </div>
     </section>
 
     <section>
       <h2>نکات مهم قبل از انجام آزمایش</h2>
       <ul class="tips-list">
-        <li>برای اکثر آزمایش‌های بیوشیمی مانند قند و چربی خون، حداقل ۸ تا ۱۲ ساعت ناشتا باشید (آب خوردن مجاز است).</li>
+        <li>برای آزمایش‌های قند و چربی خون، حداقل ۸ تا ۱۲ ساعت ناشتا باشید (آب خوردن مجاز است).</li>
         <li>شب قبل از آزمایش از مصرف غذاهای چرب، سنگین و الکل خودداری کنید.</li>
         <li>در صورت مصرف داروهای خاص، حتماً پزشک یا مسئول آزمایشگاه را مطلع کنید.</li>
         <li>استراحت کافی داشته باشید؛ استرس شدید یا فعالیت بدنی سنگین می‌تواند برخی نتایج را تغییر دهد.</li>
@@ -462,12 +460,12 @@
       <h2>سوالات متداول</h2>
       <div class="faq-list">
         <div class="faq-item">
-          <h3>آیا قبل از آزمایش CBC نیاز به ناشتایی است؟</h3>
-          <p>خیر، شمارش کامل خون معمولاً نیازی به ناشتا بودن ندارد، اما اگر همراه با قند یا چربی خون درخواست شده باشد، باید ناشتا بروید.</p>
+          <h3>آیا قبل از آزمایش قند و چربی خون باید ناشتا باشیم؟</h3>
+          <p>بله، برای قند خون ناشتا و پروفایل کامل چربی خون، ۸ تا ۱۲ ساعت ناشتایی (فقط آب ساده) لازم است.</p>
         </div>
         <div class="faq-item">
-          <h3>نتایج آزمایش چقدر زمان می‌برد؟</h3>
-          <p>بسیاری از تست‌های روتین مانند CBC و FBS ظرف چند ساعت آماده می‌شوند، اما برخی تست‌های هورمونی یا کشت ممکن است چند روز زمان ببرند.</p>
+          <h3>قند خون دو ساعته دقیقاً چه زمانی اندازه‌گیری می‌شود؟</h3>
+          <p>دو ساعت کامل پس از شروع خوردن وعده غذایی یا در تست OGTT، دو ساعت پس از نوشیدن محلول ۷۵ گرم گلوکز.</p>
         </div>
         <div class="faq-item">
           <h3>آیا تفسیر نتایج باید توسط پزشک انجام شود؟</h3>
@@ -482,18 +480,53 @@
     <p>© 2026 - راهنمای تست‌های آزمایشگاهی | تمامی مطالب جنبه آموزشی دارد و جایگزین مشاوره پزشکی نیست.</p>
   </footer>
 
+  <!-- اسکریپت در انتهای صفحه تا کارت‌ها حتماً شناسایی شوند -->
   <script>
-    // جستجوی ساده در کارت‌های آزمایشگاهی
-    const searchInput = document.getElementById('searchInput');
-    const cards = document.querySelectorAll('#testGrid .card');
+    (function () {
+      const tabButtons = document.querySelectorAll('.lab-tab-btn');
+      const biochemPanel = document.getElementById('biochemPanel');
+      const searchBox = document.getElementById('searchBox');
+      const searchInput = document.getElementById('searchInput');
+      const biochemCards = document.querySelectorAll('#biochemPanel .card');
 
-    searchInput.addEventListener('input', function () {
-      const query = this.value.trim().toLowerCase();
-      cards.forEach(card => {
-        const text = (card.innerText + ' ' + card.getAttribute('data-keywords')).toLowerCase();
-        card.style.display = text.includes(query) ? 'block' : 'none';
+      tabButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tabName = btn.getAttribute('data-tab');
+          const isActive = btn.classList.contains('active');
+
+          tabButtons.forEach(b => b.classList.remove('active'));
+
+          if (isActive) {
+            // کلیک دوباره روی تب فعال -> بستن پنل
+            biochemPanel.classList.remove('active');
+            searchBox.style.display = 'none';
+            return;
+          }
+
+          btn.classList.add('active');
+
+          if (tabName === 'بیوشیمی') {
+            biochemPanel.classList.add('active');
+            searchBox.style.display = 'block';
+            biochemCards.forEach(c => (c.style.display = ''));
+            searchInput.value = '';
+          } else {
+            // سایر تب‌ها فعلاً کارتی ندارند
+            biochemPanel.classList.remove('active');
+            searchBox.style.display = 'none';
+          }
+        });
       });
-    });
+
+      // جستجو فقط داخل دو کارت بیوشیمی
+      searchInput.addEventListener('input', function () {
+        const q = this.value.trim().toLowerCase();
+        biochemCards.forEach(card => {
+          const text = (card.innerText + ' ' + (card.getAttribute('data-keywords') || '')).toLowerCase();
+          card.style.display = text.includes(q) ? '' : 'none';
+        });
+      });
+    })();
   </script>
 
 </body>
